@@ -8,6 +8,10 @@ A 3D turn-based tank artillery game that runs in your browser. Ride a shipping c
 
 ## Play it
 
+**[Play in your browser](https://nick9695.github.io/One-shot-if-you-can/)**. You need a computer with a keyboard and mouse.
+
+Or run your own copy:
+
 1. Download or clone this repository.
 2. Open `index.html` in a modern desktop browser.
 

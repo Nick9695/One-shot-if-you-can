@@ -42,10 +42,21 @@ Then open `http://localhost:8123`.
 |---|---|
 | 1 vs computer | You against one rival, with difficulty from 1 to 10 |
 | 1 vs 1 | Two players sharing one keyboard |
-| 4 vs 4 | Two teams, each sharing one stock of weapons |
+| 4 vs 4: wreck the team | Two teams, each sharing one stock of weapons. Last team standing wins |
+| 4 vs 4: flag capture | Steal the other team's flag and drive it home. First to 2 wins |
 | Battle royale | Eight tanks inside a closing storm |
 
 In the eight-tank modes, one to eight people can take turns on the same computer. The computer fills the empty seats.
+
+### Flag capture
+
+![A red tank stealing the blue flag](docs/flag.jpg)
+
+- Drive onto the enemy flag to grab it. You get a fresh burst of fuel for the run home, and take half damage while you carry it.
+- Lose your tank and the flag drops where you fell. Your rivals can touch it to send it home, or it returns by itself after three rounds.
+- Wrecked tanks parachute back in near their base, so a match is never over early.
+- After 8 rounds, the team with the most flags wins. Damage breaks a tie.
+- The ground still counts: walls and craters block a runner's way home.
 
 ## Controls
 
@@ -61,6 +72,7 @@ In the eight-tank modes, one to eight people can take turns on the same computer
 | Drive | Arrow keys |
 | Look at the target | `C` |
 | See the whole island | `B` |
+| Look at the flags (flag capture) | `F` |
 | Reset the camera | `V` |
 | Orbit, pan, zoom | Drag, right-drag, mouse wheel |
 | Pause, mute | `P`, `M` |
@@ -118,7 +130,6 @@ Want a different feel? Gravity, wind, damage, blast size and computer accuracy a
 
 ## Coming next
 
-- Flag capture for team battles
 - More improvements from playtesting
 
 ## Credits

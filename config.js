@@ -30,6 +30,18 @@ window.CONFIG = {
   // Royale
   zone_damage: { value: 14, min: 0, max: 50, step: 1 },
   zone_shrink: { value: 11, min: 0, max: 25, step: 1 }, // metres a round
+  // Flag capture
+  flag_wins: { value: 2, min: 1, max: 5, step: 1 }, // captures to win
+  flag_gap: { value: 25, min: 15, max: 36, step: 1 }, // metres from the middle to each base
+  flag_fuel: { value: 40, min: 5, max: 80, step: 1 }, // metres of driving a turn in this mode
+  flag_carry: { value: 0.75, min: 0.3, max: 1, step: 0.05 }, // share of that fuel while carrying
+  flag_guard: { value: 0.5, min: 0.1, max: 1, step: 0.05 }, // share of damage a carrier takes
+  flag_reach: { value: 4.5, min: 4, max: 10, step: 0.5 }, // metres to grab, return or score
+  flag_return: { value: 3, min: 1, max: 8, step: 1 }, // rounds a dropped flag waits
+  flag_runners: { value: 3, min: 0, max: 4, step: 1 }, // computer tanks a team sends for the flag
+  flag_respawn: { value: 1, min: 1, max: 5, step: 1 }, // rounds before a wrecked tank parachutes back in
+  flag_rounds: { value: 8, min: 3, max: 40, step: 1 }, // then most flags wins, damage breaks a tie
+  xp_flag: { value: 30, min: 0, max: 200, step: 5 }, // experience per capture
   // Computer players: level 1 and level 10, straight line between
   ai_error_1: { value: 0.17, min: 0, max: 0.4, step: 0.01 },
   ai_error_10: { value: 0.012, min: 0, max: 0.1, step: 0.002 },

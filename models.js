@@ -129,3 +129,20 @@ function buildPlane() {
   g.userData.props = []; for (const x of [-11, -6, 6, 11]) { add(g, pill(0.75, 2.6), P, x, 4.3, 3.6, Math.PI / 2); const p = new THREE.Group(); p.position.set(x, 4.3, 5.9); for (let i = 0; i < 3; i++) add(p, box(0.28, 4.2, 0.07), S, 0, 0, 0, 0, 0, i * 1.047); g.add(p); g.userData.props.push(p); }
   return g;
 }
+
+function buildFlag(color) { // pole, swallow-tailed cloth and a soft beam to find it by; the cloth waves in waveFlag()
+  const g = new THREE.Group(); add(g, cyl(0.07, 0.09, 5.4, 10), STEEL(), 0, 2.7, 0); add(g, ball(0.19, 10), mat(0xd9b24a, 0.3, 0.8), 0, 5.5, 0);
+  const geo = new THREE.PlaneGeometry(2.7, 1.5, 12, 4), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const k = (p.getX(i) + 1.35) / 2.7, y = p.getY(i); p.setX(i, k * 2.7 - (k > 0.7 ? (1 - Math.abs(y) / 0.75) * (k - 0.7) * 2.6 : 0)); } geo.userData.x = Float32Array.from(p.array);
+  g.userData.cloth = add(g, geo, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: 0.8, emissive: color, emissiveIntensity: 0.25 }), 0.08, 4.55, 0);
+  const beam = g.userData.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.9, 34, 16, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); beam.position.y = 17; g.add(beam); return g;
+}
+function waveFlag(g, t) { const geo = g.userData.cloth.geometry, p = geo.attributes.position, o = geo.userData.x; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(o[i * 3] * 2.6 - t * 6) * 0.13 * o[i * 3]); p.needsUpdate = true; geo.computeVertexNormals(); }
+function buildBase(color, r) { // a ring of sandbags with four gaps to drive through, and a painted line
+  const g = new THREE.Group(), bag = mat(0x7d6b4a, 0.95, 0); for (let i = 0; i < 24; i++) { if (i % 6 > 2) continue; const a = i / 24 * Math.PI * 2; for (let k = 0; k < (i % 6 === 1 ? 2 : 1); k++) add(g, pill(0.2, 0.55), bag, Math.sin(a) * r, 0.16 + k * 0.33, Math.cos(a) * r, 0, a, Math.PI / 2); }
+  add(g, new THREE.TorusGeometry(r - 0.7, 0.09, 6, 48).rotateX(Math.PI / 2), mat(color, 0.6, 0, { emissive: color, emissiveIntensity: 0.7 }), 0, 0.1, 0); return g;
+}
+function buildChute(color) { // canopy and cords for a tank dropped back in
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: 0.9, flatShading: true }), c = add(g, new THREE.SphereGeometry(4.6, 12, 5, 0, Math.PI * 2, 0, Math.PI * 0.42), m, 0, 5, 0); c.scale.y = 0.8;
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, from = new THREE.Vector3(Math.sin(a) * 1.1, 1.6, Math.cos(a) * 1.1), to = new THREE.Vector3(Math.sin(a) * 4.4, 5.9, Math.cos(a) * 4.4), o = add(g, cyl(0.03, 0.03, from.distanceTo(to), 5), DARK()); o.position.lerpVectors(from, to, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.sub(from).normalize()); }
+  return g;
+}

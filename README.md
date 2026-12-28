@@ -2,7 +2,7 @@
 
 **Fall from the sky. Shell each other. Mind the hole.**
 
-A 3D turn-based tank artillery game that runs in your browser. Ride a shipping container out of a cargo plane, crash onto a floating island, then trade shells across ground that craters, collapses and gets rebuilt until one side is wreckage.
+A 3D turn-based tank artillery game that runs in your browser. Ride a shipping container out of a cargo plane, crash onto one of six floating islands, then trade shells across ground that craters, collapses and gets rebuilt until one side is wreckage.
 
 ![A tank blowing apart as its driver is thrown clear](docs/destruction.jpg)
 
@@ -26,15 +26,19 @@ Then open `http://localhost:8123`.
 - **You choose where you land, roughly.** Nudge your container on the way down, but the wind gets a say too.
 - **The ground is a weapon.** Every blast leaves a real crater. Dig deep enough and you open a hole straight through the island, taking any tank above it down too.
 - **You can build as well as destroy.** Some shells raise hills and walls for cover.
-- **The weather turns on you.** Drizzle grows into a thunderstorm, the wind bends every shot, and lightning marks its target a turn ahead.
+- **The weather turns on you.** Eight kinds, picked at random and changing as you play. Wind bends every shot and gusts nudge it off target.
+- **You can see where it lands.** The dotted path runs all the way to a live target on the ground. The ring around it shows how far a gust could push the shell.
 - **Drivers learn their tanks.** Every match earns experience with the tank you used, saved in your browser.
-- **Nobody goes quietly.** Turrets fly off in slow motion while the driver sprints for the edge and leaps off under an umbrella.
+- **Nobody goes quietly.** Turrets fly off in slow motion, then the driver picks one of ten silly ways out: a smoking jetpack, a bicycle with one good wing, a magic trick, a hole in the ground and more.
+- **Winners dance.** On the roof of their own tank, with fireworks.
 
 | The drop | The aim |
 |---|---|
 | ![A container falling from a cargo plane](docs/drop.jpg) | ![Lining up a shot at a rival tank](docs/aim.jpg) |
 | **The arrival** | **The getaway** |
-| ![Container doors blowing open to reveal a tank](docs/arrival.jpg) | ![A driver running away from the wreck](docs/getaway.jpg) |
+| ![Container doors blowing open to reveal a tank](docs/arrival.jpg) | ![A driver escaping on a bicycle with one good wing](docs/getaway.jpg) |
+| **The weather** | **The victory dance** |
+| ![A blizzard on the frozen island](docs/weather.jpg) | ![The winning driver dancing on top of their tank](docs/dance.jpg) |
 
 ## Game modes
 
@@ -46,7 +50,13 @@ Then open `http://localhost:8123`.
 | 4 vs 4: flag capture | Steal the other team's flag and drive it home. First to 2 wins |
 | Battle royale | Eight tanks inside a closing storm |
 
-In the eight-tank modes, one to eight people can take turns on the same computer. The computer fills the empty seats.
+The eight-tank modes use a bigger battlefield. In them, one to eight people can take turns on the same computer. The computer fills the empty seats.
+
+### Move or attack
+
+In 4 vs 4, each turn is one or the other. Drive up to 48 metres (more in flag capture) and the turn is spent, or stay put and fire.
+
+In wreck the team, tempers fray after round 8: every hit hurts 20% more each round, so nobody hides forever.
 
 ### Flag capture
 
@@ -58,6 +68,32 @@ In the eight-tank modes, one to eight people can take turns on the same computer
 - After 8 rounds, the team with the most flags wins. Damage breaks a tie.
 - The ground still counts: walls and craters block a runner's way home.
 
+## Maps
+
+Pick one, or let the game surprise you.
+
+| Map | What to expect |
+|---|---|
+| Soggy Moor | Green hills, mud and rain |
+| Dry Biscuit | Stepped desert ridges and sandstorms |
+| Cold Shoulder | A frozen lake ringed by snowy hills |
+| Old Kettle | A volcano rim around a hole you can be knocked into |
+| Two Slices | Two islands joined by one narrow bridge |
+| Long Drop | High plateaus split by a deep canyon |
+
+## Weather
+
+| Weather | What it does |
+|---|---|
+| Clear skies | Light wind |
+| Heavy rain | Wet ground makes bigger craters |
+| Thunderstorm | Strong wind, and lightning marks its target first |
+| Hailstorm | Lumps of ice hit three marked spots each turn |
+| Blizzard | Strong gusts, and tanks drive less far |
+| Sandstorm | The fiercest wind |
+| Thick fog | Calm air, but hard to see |
+| Twister | Bends shells that pass it and throws tanks it touches |
+
 ## Controls
 
 | Action | Input |
@@ -67,8 +103,8 @@ In the eight-tank modes, one to eight people can take turns on the same computer
 | Raise or lower the barrel | `W` `S` |
 | Change power | `Q` `E` |
 | Fine adjustment | Hold `Shift` |
-| Choose a weapon | `1` to `6` |
-| Fire | `Space` |
+| Choose a weapon | `1` to `8` |
+| Fire, or end a move | `Space` |
 | Drive | Arrow keys |
 | Look at the target | `C` |
 | See the whole island | `B` |
@@ -88,7 +124,7 @@ In the eight-tank modes, one to eight people can take turns on the same computer
 
 ## Weapons
 
-Thumper is always loaded. Pick five more before the match.
+Thumper is always loaded. Pick seven more from 28 before the match, or press **Surprise me**.
 
 | Weapon | Effect |
 |---|---|
@@ -104,6 +140,23 @@ Thumper is always loaded. Pick five more before the match.
 | Lodestone | Bends toward a tank on the way down |
 | Tin Umbrella | Shields you instead of shooting |
 | Big Regret | One enormous bang. Stand well back |
+| Rolling Pin | Rolls downhill until it finds somebody |
+| Marching Band | Six blasts stomp forward in a row |
+| Mail Drop | Seven parcels fall where it lands |
+| Triple Toot | Three shells in a fan |
+| Moving Day | Somebody drops a piano. Mind the pedals |
+| Plughole | Sucks every tank nearby together, then pops |
+| Cold Snap | Freezes tanks: no driving, weak shots, two turns |
+| Hop Ticket | You land where the shell lands |
+| Tea Break | Skip the shooting, mend the tank |
+| Long Ruler | Flies dead straight. No drop, no wind |
+| Angry Hive | Bees. They stay for three turns |
+| Grumble | An earthquake. Shakes every tank for yards around |
+| Borrowed Bolts | What it takes off them, it bolts onto you |
+| Trapdoor | Opens a deep shaft. Thin ground opens right through |
+| Party Popper | Bursts, then the bits burst too |
+| Sleeping Dog | A mine. Naps until a rival drives too close |
+| Twister Jar | Lets a twister out where it breaks. Three turns |
 
 ## Built with
 
@@ -113,7 +166,7 @@ Thumper is always loaded. Pick five more before the match.
 - **Web Audio API** for every sound, synthesised as you play
 - **Local Storage** for driver experience and your last setup
 
-The tanks, drivers, island and effects are all generated in code, so there are no model, texture or audio files to download.
+The tanks, drivers, islands and effects are all generated in code, so there are no model, texture or audio files to download.
 
 ## Project layout
 
@@ -121,7 +174,9 @@ The tanks, drivers, island and effects are all generated in code, so there are n
 |---|---|
 | `index.html` | Page, styles, input, sound and the game loop |
 | `game.js` | Rules, turns, weapons, computer players, cameras and screens |
-| `world.js` | Terrain, sky, weather and particles |
+| `world.js` | Maps, terrain, sky, weather and particles |
+| `arsenal.js` | The second shelf of weapons, mines and the twister |
+| `antics.js` | Drivers' exits, victory dances and fireworks |
 | `models.js` | Tanks, drivers, container and plane |
 | `config.js` | Every gameplay value, ready to tweak |
 | `vendor/three.js` | Three.js, bundled so the game works offline |

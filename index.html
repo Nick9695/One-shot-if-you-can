@@ -24,7 +24,9 @@
   .hint { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); background: #1c1712d9; padding: 7px 16px; border-radius: 20px; font-size: 16px; white-space: nowrap; } .big { position: absolute; top: 25%; left: 0; right: 0; text-align: center; font-size: 46px; text-shadow: 0 3px 0 #2a1c12, 0 2px 24px #000; }
   .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 480px; display: grid; gap: 14px; } .mid h2 { font-size: 40px; line-height: 1; } table { width: 100%; border-collapse: collapse; } td, th { padding: 5px 6px; text-align: left; border-bottom: 1px solid #6b5a4466; }
   .tag { position: absolute; left: 0; top: 0; font-size: 15px; text-align: center; white-space: nowrap; text-shadow: 0 1px 3px #000, 0 0 6px #000; } .tag .bar { width: 74px; margin: 2px auto; } .num { position: absolute; left: 0; top: 0; font-size: 27px; font-weight: 700; text-shadow: 0 2px 0 #3a1408, 0 0 8px #000; }
-  @media (max-height: 710px) { .title { zoom: .84; } } @media (max-height: 590px) { .title { zoom: .66; } }
+  .maps b { flex: 1; text-align: center; font-size: 18px; } .maps button { padding: 5px 14px; } .load .arms { width: min(50vw, 620px); } .load .panel { padding-bottom: 76px; } .arms .cards { gap: 5px; } .arms .card { padding: 6px 9px; line-height: 1.2; } .dice { float: right; font-size: 15px; padding: 5px 12px; } .slots button { width: 84px; } .slots.off { opacity: .35; pointer-events: none; }
+  .end { left: 4vw; transform: translateY(-50%); width: 430px; } .say { display: inline-block; background: #fbf6e9; color: #2a1c12; text-shadow: none; font-size: 19px; font-weight: 700; padding: 7px 14px; border-radius: 14px; }
+  @media (max-height: 760px) { .title { zoom: .84; } } @media (max-height: 640px) { .title { zoom: .62; } .end { zoom: .7; } } @media (max-width: 1180px) { .console { zoom: .8; } } @media (max-width: 960px) { .console { zoom: .66; } }
 </style>
 </head>
 <body>
@@ -97,6 +99,8 @@ const sfx = {
 </script>
 <script src="world.js"></script>
 <script src="models.js"></script>
+<script src="arsenal.js"></script>
+<script src="antics.js"></script>
 <script src="game.js"></script>
 <script>
 'use strict';
@@ -107,7 +111,11 @@ function step() {
 }
 let last, acc = 0;
 function tick() { const now = clock.now(); acc += Math.min(now - last, 0.25); last = now; while (acc >= STEP) { step(); acc -= STEP; } drawFrame(); }
-function frame() { tick(); requestAnimationFrame(frame); }
+let lastFrame = 0, slowness = 16, sinceScale = 0; window.viewScale = 1;
+function frame(now) { // a computer that cannot keep up gets a slightly softer picture instead of a jerky one
+  const gap = now - lastFrame; lastFrame = now; if (gap > 0 && gap < 200) { slowness += (gap - slowness) * 0.03; if (++sinceScale > 120 && slowness > 24 && viewScale > 0.6) { viewScale = Math.max(0.6, viewScale - 0.15); sinceScale = 0; resizeView(); } }
+  tick(); requestAnimationFrame(frame);
+}
 function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
 window.game = {
   get scene() { return scene; }, get state() { return state; }, press(code) { hit.add(code); }, hold(code, on) { on ? down.add(code) : down.delete(code); }, get events() { return events; },

@@ -54,11 +54,21 @@ function poseDance(d, id, t) {
   } else if (id === 'stomp') { const w = b * Math.PI, s = Math.sin(w); leg(d.lL, 0.25, 0, -Math.max(0, s) * 1.7, Math.max(0, s) * 1.8); leg(d.lR, -0.25, 0, -Math.max(0, -s) * 1.7, Math.max(0, -s) * 1.8); arm(d.aL, 1.2 + Math.abs(s) * 0.7, -2.2); arm(d.aR, -1.2 - Math.abs(s) * 0.7, 2.2); H.position.z = Math.sin(w * 2) * 0.12; H.rotation.x = Math.sin(w * 2) * 0.25; B.rotation.z = s * 0.15;
   } else { const w = b * Math.PI * 2; squat(0.6 + Math.sin(w) * 0.25); arm(d.aL, 2.5 + Math.sin(w * 1.5) * 0.4, 0.4); arm(d.aR, -2.5 + Math.sin(w * 1.5) * 0.4, -0.4); B.rotation.y = Math.sin(w * 0.5) * 0.9; B.rotation.z = Math.sin(w) * 0.12; H.rotation.y = -Math.sin(w * 0.5) * 0.9; }
 }
+function danceFloor(lead, team) { // the nearest level, sunny ground with sky behind it: nobody can see a dance at the bottom of a crater
+  const s = state, sunYaw = Math.atan2(sun.position.x, sun.position.z), up = sun.position.y / Math.hypot(sun.position.x, sun.position.z), H = (x, z) => terrain.solid(x, z) ? terrain.height(x, z) : -20; let best = null;
+  for (let i = 0; i < 260; i++) {
+    const a = i * 2.4, r = i ? 2 + i * 0.27 : 0, x = lead.pos.x + Math.sin(a) * r, z = lead.pos.z + Math.cos(a) * r; let base = r * 0.05, ok = true; const y = H(x, z);
+    for (let k = 0; k < 8 && ok; k++) for (const d of [3, 6]) { const X = x + Math.sin(k * 0.785) * d, Z = z + Math.cos(k * 0.785) * d; if (terrain.thick(X, Z) < 2) { ok = false; break; } base += Math.abs(H(X, Z) - y) * 0.12; } if (!ok || terrain.thick(x, z) < 3) continue;
+    for (const b of s.crates) if (!b.dead) base += Math.max(0, 13 - Math.hypot(b.pos.x - x, b.pos.z - z)) * 1.2; for (const o of s.tanks) if (o !== lead && terrain.solid(o.pos.x, o.pos.z)) base += Math.max(0, 9 - Math.hypot(o.pos.x - x, o.pos.z - z));
+    for (let d = 4; d < 44; d += 4) if (H(x + Math.sin(sunYaw) * d, z + Math.cos(sunYaw) * d) > y + 2 + d * up) { base += 5; break; }
+    if (best && base > best.v) continue;
+    for (let k = 0; k < 16; k++) { const w = k / 16 * TAU; let v = base + (1 - Math.cos(w - sunYaw)) * 1.2; for (const d of [4, 7, 10, 13, 16]) v += Math.max(0, H(x + Math.sin(w) * d, z + Math.cos(w) * d) - y - 0.6) * 1.5; for (const d of [6, 10, 15, 22, 30, 40]) v += Math.max(0, (H(x - Math.sin(w) * d, z - Math.cos(w) * d) - y - 2) / d) * 6; if (!best || v < best.v) best = { v, yaw: w, p: V3(x, y, z) }; }
+  }
+  if (!best) { const p = lead.pos.clone(); for (let k = 0.95; k > 0 && !terrain.solid(p.x, p.z); k -= 0.05) { p.x = lead.pos.x * k; p.z = lead.pos.z * k; } p.y = H(p.x, p.z); best = { p, yaw: lead.hull }; } return best;
+}
 function startParty(team) { // the best winner dances on their own tank, the rest of the team on the ground in front of it
   const s = state, W = s.tanks.filter(t => t.team === team); if (!W.length) return; const lead = W.find(t => t.alive && t.human) || W.find(t => t.alive) || W[0], onTank = lead.alive;
-  let yaw = lead.hull, best = -1e9; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; let v = -Math.abs(Math.atan2(Math.sin(a - lead.hull), Math.cos(a - lead.hull))) * 0.6; for (const d of [5, 8, 11, 14]) { const x = lead.pos.x + Math.sin(a) * d, z = lead.pos.z + Math.cos(a) * d; if (!terrain.solid(x, z)) v -= 0.7; else v -= Math.max(0, terrain.height(x, z) - lead.pos.y) * 1.4 + Math.max(0, lead.pos.y - 4 - terrain.height(x, z)) * 0.2; for (const c of s.crates) if (!c.dead && Math.hypot(c.pos.x - x, c.pos.z - z) < 6) v -= 5; } if (v > best) best = v, yaw = a; }
-  if (onTank) { lead.hull = lead.yaw = yaw; lead.pitch = 0.05; }
-  const c = lead.pos.clone(); if (!onTank && !terrain.solid(c.x, c.z)) for (let k = 0.95; k > 0 && !terrain.solid(c.x, c.z); k -= 0.05) { c.x = lead.pos.x * k; c.z = lead.pos.z * k; }
+  const { p: c, yaw } = danceFloor(lead, W); if (onTank) { lead.pos.copy(c); lead.vy = 0; lead.top = undefined; lead.kv.set(0, 0, 0); lead.hull = lead.yaw = yaw; lead.pitch = 0.05; }
   const q = s.party = { c, yaw, onTank, d: [lead, ...W.filter(t => t !== lead)].slice(0, 4), t: 0, boom: 0.6 }; for (const t of q.d) { dropProp(t.esc); t.esc = null; t.drv.g.visible = true; t.drv.g.scale.setScalar(1.3); world.add(t.drv.g); }
 }
 function firework(q) { // a burst in the sky behind the dancers

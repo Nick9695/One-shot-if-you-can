@@ -58,7 +58,7 @@ const terrain = {
     const tuft = new THREE.BufferGeometry(), tp = [];
     for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.16, x = Math.cos(a) * r, z = Math.sin(a) * r; tp.push(x - 0.05, 0, z, x + 0.05, 0, z, x * 2.8, 0.5 + (i % 3) * 0.16, z * 2.8); }
     tuft.setAttribute('position', new THREE.Float32BufferAttribute(tp, 3)); tuft.computeVertexNormals();
-    this.grass = new THREE.InstancedMesh(tuft, new THREE.MeshStandardMaterial({ color: 0x4c5529, side: THREE.DoubleSide, roughness: 1 }), cheap ? 300 : 3400);
+    this.grass = new THREE.InstancedMesh(tuft, new THREE.MeshStandardMaterial({ color: 0x4c5529, side: THREE.DoubleSide, roughness: 1 }), cheap ? 300 : LITE ? 1300 : 3400);
     const rg = new THREE.IcosahedronGeometry(1, 1), rp = rg.attributes.position;
     for (let i = 0; i < rp.count; i++) { const k = 0.75 + 0.45 * nhash(Math.round(rp.getX(i) * 40), Math.round(rp.getY(i) * 40 + rp.getZ(i) * 170)); rp.setXYZ(i, rp.getX(i) * k, rp.getY(i) * k * 0.75, rp.getZ(i) * k); }
     rg.computeVertexNormals();
@@ -243,7 +243,7 @@ const fx = {
     this.scene = scene; this.fire = new Puffs(scene, 1400, true); this.smoke = new Puffs(scene, 1400, false);
     this.chunks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.5, 0), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), 260); this.chunks.frustumCulled = false; this.chunks.castShadow = true;
     this.cd = Array.from({ length: 260 }, () => null); this.ci = 0; const m = new THREE.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < 260; i++) { this.chunks.setMatrixAt(i, m); this.chunks.setColorAt(i, new THREE.Color(0x4a3322)); } scene.add(this.chunks);
-    const N = this.rn = cheap ? 300 : 2200; this.rp = new Float32Array(N * 6); this.rb = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) this.rb[i] = vr();
+    const N = this.rn = cheap ? 300 : LITE ? 1000 : 2200; this.rp = new Float32Array(N * 6); this.rb = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) this.rb[i] = vr();
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.rp, 3)); this.rain = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc3d2da, transparent: true, opacity: 0.25, depthWrite: false })); this.rain.frustumCulled = false; scene.add(this.rain);
     this.flakes = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.2, transparent: true, depthWrite: false })); this.flakes.frustumCulled = false; scene.add(this.flakes);
     this.light = new THREE.PointLight(0xffa04a, 0, 70, 1.6); scene.add(this.light);

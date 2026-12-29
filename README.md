@@ -8,12 +8,12 @@ A 3D turn-based tank artillery game that runs in your browser. Ride a shipping c
 
 ## Play it
 
-**[Play in your browser](https://nick9695.github.io/One-shot-if-you-can/)**. You need a computer with a keyboard and mouse.
+**[Play in your browser](https://nick9695.github.io/One-shot-if-you-can/)**. It works on computers, phones and tablets. On a phone, turn it sideways.
 
 Or run your own copy:
 
 1. Download or clone this repository.
-2. Open `index.html` in a modern desktop browser.
+2. Open `index.html` in a modern browser.
 
 There is nothing to install, no build step, and no internet connection needed.
 
@@ -49,12 +49,12 @@ Then open `http://localhost:8123`.
 | Mode | What happens |
 |---|---|
 | 1 vs computer | You against one rival, with difficulty from 1 to 10 |
-| 1 vs 1 | Two players sharing one keyboard |
+| 1 vs 1 | Two players sharing one keyboard or one touchscreen |
 | 4 vs 4: wreck the team | Two teams, each sharing one stock of weapons. Last team standing wins |
 | 4 vs 4: flag capture | Steal the other team's flag and drive it home. First to 2 wins |
 | Battle royale | Eight tanks inside a closing storm |
 
-The eight-tank modes use a bigger battlefield. In them, one to eight people can take turns on the same computer. The computer fills the empty seats.
+The eight-tank modes use a bigger battlefield. In them, one to eight people can take turns on the same device. The computer fills the empty seats.
 
 ### Move or attack
 
@@ -116,6 +116,24 @@ Pick one, or let the game surprise you.
 | Reset the camera | `V` |
 | Orbit, pan, zoom | Drag, right-drag, mouse wheel |
 | Pause, mute | `P`, `M` |
+
+### On a phone or tablet
+
+![Playing with the touch controls on a phone](docs/phone.jpg)
+
+| Action | Touch |
+|---|---|
+| Steer the container, then aim | Left pad: tap to nudge, hold to sweep |
+| Drive | Right pad |
+| Change power | Slide the power bar |
+| Choose a weapon | Tap its picture |
+| Fire, or end a move | The big button |
+| Look around | Drag with one finger |
+| Pan and zoom | Two fingers |
+| Target, island, tank and flag views, pause | Buttons under the wind |
+| Skip a scene | Tap the battlefield |
+
+Sound on or off is in the pause menu.
 
 ## Tanks
 
@@ -181,6 +199,7 @@ The tanks, drivers, islands and effects are all generated in code, so there are 
 | `world.js` | Maps, terrain, sky, weather and particles |
 | `arsenal.js` | The second shelf of weapons, mines and the twister |
 | `antics.js` | Drivers' exits, victory dances and fireworks |
+| `touch.js` | Touch controls for phones and tablets |
 | `models.js` | Tanks, drivers, container and plane |
 | `config.js` | Every gameplay value, ready to tweak |
 | `vendor/three.js` | Three.js, bundled so the game works offline |
